@@ -1,0 +1,54 @@
+<div class="flex h-screen items-center justify-center bg-[#121212] font-sans px-4">
+  <div class="w-full max-w-md bg-[#1e1e1e] p-8 rounded-2xl border border-gray-800 shadow-2xl shadow-blue-950/10">
+
+    <div class="flex flex-col items-center mb-10">
+      <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-900/30 mb-4">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <h1 class="text-3xl font-black tracking-tighter text-white">ExpenseTracker <span class="text-blue-500">PRO</span></h1>
+      <p class="text-gray-400 mt-2 text-center">Đăng nhập để bắt đầu quản lý tài chính thông minh</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+      <div>
+        <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">Email của ngài</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="boss@javis.ai"
+          class="w-full bg-[#2a2a2a] text-gray-100 p-4 rounded-xl border border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none transition" />
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">Mật khẩu cấp quyền</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••••••"
+          class="w-full bg-[#2a2a2a] text-gray-100 p-4 rounded-xl border border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none transition" />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 text-white font-bold py-4 px-6 rounded-xl transition duration-150 shadow-lg shadow-blue-900/20">
+        Khởi Động Hệ Thống
+      </button>
+
+      <div class="text-center pt-4">
+        <p class="text-sm text-gray-500">
+          Chưa có quyền truy cập?
+          <a routerLink="/register" class="font-semibold text-blue-500 hover:text-blue-400">
+            Đăng ký tài khoản mới
+          </a>
+        </p>
+      </div>
+    </form>
+
+  </div>
+</div>

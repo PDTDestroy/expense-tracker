@@ -1,0 +1,29 @@
+<nav class="central-nav">
+  <div class="nav-brand">
+    <!-- Nhấp vào logo sẽ luôn đưa ngài về trang chủ -->
+    <a routerLink="/" class="brand-text">EXPENSE TRACKER</a>
+  </div>
+
+  <div class="nav-controls">
+    <!-- Đọc tín hiệu Signal: Hệ thống sẽ đánh giá trạng thái hiện tại -->
+    @if (authService.currentUser(); as user) {
+
+      <!-- Phân hệ khi đã xác thực -->
+      <div class="user-panel">
+        <span class="greeting">Kính chào, {{ user.email }}</span>
+        <button (click)="onLogout()" class="btn-logout">
+          Ngắt kết nối
+        </button>
+      </div>
+
+    } @else {
+
+      <!-- Phân hệ khi chưa xác thực (Khách) -->
+      <div class="guest-panel">
+        <a routerLink="/login" class="btn-login">Đăng nhập</a>
+        <a routerLink="/register" class="btn-register">Đăng ký</a>
+      </div>
+
+    }
+  </div>
+</nav>

@@ -1,0 +1,62 @@
+.central-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #1a1a2e; /* Tông màu tối đậm chất công nghệ */
+  color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.brand-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #0f3460;
+  letter-spacing: 2px;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+}
+
+.user-panel, .guest-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.greeting {
+  font-size: 0.95rem;
+  color: #e94560; /* Màu nhấn để làm nổi bật danh tính của ngài */
+}
+
+/* Kiểu dáng cho các nút bấm điều hướng */
+.btn-login, .btn-register, .btn-logout {
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-login {
+  color: #ffffff;
+  background-color: transparent;
+}
+.btn-login:hover { text-decoration: underline; }
+
+.btn-register {
+  background-color: #0f3460;
+  color: white;
+}
+.btn-register:hover { background-color: #164a8a; }
+
+.btn-logout {
+  background-color: #e94560;
+  color: white;
+}
+.btn-logout:hover { background-color: #d1304a; }

@@ -1,0 +1,47 @@
+<div class="flex h-screen items-center justify-center bg-[#121212] font-sans px-4 overflow-y-auto py-10">
+  <div class="w-full max-w-md bg-[#1e1e1e] p-8 rounded-2xl border border-gray-800 shadow-2xl shadow-blue-950/10 my-auto">
+
+    <div class="flex flex-col items-center mb-10">
+      <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-900/30 mb-4">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+        </svg>
+      </div>
+      <h1 class="text-3xl font-black tracking-tighter text-white">ExpenseTracker <span class="text-purple-500">NEW</span></h1>
+      <p class="text-gray-400 mt-2 text-center">Khởi tạo giao thức người dùng mới</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
+      <div>
+        <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">Email liên lạc</label>
+        <input id="email" type="email" formControlName="email" placeholder="nhập mail" class="w-full bg-[#2a2a2a] text-gray-100 p-4 rounded-xl border border-gray-700 focus:ring-2 focus:ring-purple-500 outline-none" />
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">Mật khẩu bảo mật</label>
+        <input id="password" type="password" formControlName="password" placeholder="" class="w-full bg-[#2a2a2a] text-gray-100 p-4 rounded-xl border border-gray-700 focus:ring-2 focus:ring-purple-500 outline-none" />
+      </div>
+
+      <div>
+        <label for="confirmPassword" class="block text-sm font-semibold text-gray-300 mb-2">Xác nhận mật khẩu</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="" class="w-full bg-[#2a2a2a] text-gray-100 p-4 rounded-xl border border-gray-700 focus:ring-2 focus:ring-purple-500 outline-none" />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid"
+        class="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-700 text-white font-bold py-4 px-6 rounded-xl transition duration-150 shadow-lg shadow-purple-900/20 mt-6">
+        Xác Nhận Đăng Ký
+      </button>
+    </form>
+
+    <div class="mt-8 border-t border-gray-800 pt-6 text-center">
+      <a
+        routerLink="/login"
+        class="text-sm font-medium text-gray-500 hover:text-gray-300 transition-colors cursor-pointer">
+        &larr; Quay lại trang đăng nhập
+      </a>
+    </div>
+
+  </div>
+</div>

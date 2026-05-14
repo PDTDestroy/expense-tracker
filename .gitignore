@@ -1,0 +1,12 @@
+# Chặn rác của Angular (Frontend)
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Chặn rác của .NET (Backend)
+**/bin/
+**/obj/
+
+# Chặn rác của hệ thống
+.idea/
+.vscode/

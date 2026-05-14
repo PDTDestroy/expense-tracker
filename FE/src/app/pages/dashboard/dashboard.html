@@ -1,0 +1,163 @@
+<div class="flex justify-between items-center mb-8 bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+  <h2 class="text-xl font-bold text-gray-800">Tổng quan tài chính</h2>
+
+  <div class="flex items-center space-x-4">
+    <select
+      [(ngModel)]="selectedMonth"
+      (change)="onFilterChange()"
+      class="border border-gray-300 text-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none">
+      @for (month of months; track month) {
+        <option [value]="month">Tháng {{ month }}</option>
+      }
+    </select>
+
+    <select
+      [(ngModel)]="selectedYear"
+      (change)="onFilterChange()"
+      class="border border-gray-300 text-gray-700 rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none">
+      @for (year of years; track year) {
+        <option [value]="year">Năm {{ year }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+@if (isLoading) {
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    @for (i of [1, 2, 3]; track i) {
+      <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm animate-pulse flex flex-col justify-between h-32">
+        <div class="h-4 bg-gray-200 rounded w-1/3"></div>
+        <div class="h-8 bg-gray-200 rounded w-2/3 mt-4"></div>
+      </div>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm animate-pulse">
+      <div class="h-6 bg-gray-200 rounded w-1/2 mb-8"></div>
+      <div class="flex justify-center items-center h-64">
+        <div class="rounded-full bg-gray-200 h-56 w-56 border-[30px] border-gray-100"></div>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm animate-pulse">
+      <div class="h-6 bg-gray-200 rounded w-1/2 mb-8"></div>
+      <div class="flex items-end justify-between h-64 px-4 space-x-4">
+        @for (bar of [1,2,3,4,5,6]; track bar) {
+          <div class="flex-1 flex flex-col justify-end space-y-2">
+            <div class="bg-gray-200 rounded-t w-full h-32"></div>
+            <div class="bg-gray-100 rounded-t w-full h-20"></div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+} @else {
+
+  @if (!hasData) {
+    <div class="flex flex-col items-center justify-center bg-white p-12 rounded-xl border border-gray-100 shadow-sm min-h-[400px]">
+      <div class="w-24 h-24 bg-blue-50 rounded-full flex items-center justify-center mb-6">
+        <svg class="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Chưa có giao dịch nào</h3>
+      <p class="text-gray-500 mb-8 text-center max-w-md">Kỳ báo cáo này của ngài hiện tại chưa có dữ liệu thu chi. Vui lòng thêm giao dịch mới để hệ thống có thể kết xuất báo cáo tài chính.</p>
+    </div>
+  } @else {
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Tổng thu</h3>
+        <div class="mt-4">
+          <span class="text-3xl font-bold text-green-600">
+            {{ summary.totalIncome | currency:'VND':'symbol':'1.0-0' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Tổng chi</h3>
+        <div class="mt-4">
+          <span class="text-3xl font-bold text-red-600">
+            {{ summary.totalExpense | currency:'VND':'symbol':'1.0-0' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Số dư</h3>
+        <div class="mt-4">
+          <span class="text-3xl font-bold text-purple-600">
+             {{ summary.balance | currency:'VND':'symbol':'1.0-0' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <h3 class="text-lg font-semibold text-gray-800 mb-6">Phân bổ chi tiêu theo danh mục</h3>
+        <div class="relative h-64 w-full">
+          <canvas id="expenseDonutChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-semibold text-gray-800">So sánh Thu/Chi theo tháng</h3>
+          <span class="text-xs font-medium text-gray-400 uppercase tracking-widest">Năm {{ selectedYear }}</span>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="monthlyBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  }
+}
+<div class="mt-8 bg-[#1e1e1e] p-6 rounded-xl border border-gray-800 shadow-sm">
+  <div class="flex justify-between items-center mb-6">
+    <h3 class="text-lg font-semibold text-gray-100">Giao dịch gần đây</h3>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <tbody>
+        @for (tx of recentTransactions; track tx.id) {
+          <tr class="border-b border-gray-800 hover:bg-[#2a2a2a] transition duration-150">
+            <td class="p-4 text-gray-200 font-medium">{{ tx.description }}</td>
+
+            <td class="p-4 align-middle whitespace-nowrap">
+          <span class="inline-block min-w-[100px] text-center px-3 py-1 border border-gray-600 rounded-md bg-transparent text-gray-300 whitespace-nowrap">
+            {{ tx.category?.name || 'Không xác định' }}
+          </span>
+            </td>
+
+            <td class="p-4 text-sm text-gray-500">{{ tx.date | date:'dd/MM/yyyy' }}</td>
+
+            <td class="p-4">
+          <span [class]="tx.type === 1 ? 'bg-green-900/30 text-green-500 border-green-800/50' : 'bg-red-900/30 text-red-500 border-red-800/50'"
+                class="px-2 py-1 rounded text-xs font-bold uppercase border">
+            {{ tx.type === 1 ? 'Thu' : 'Chi' }}
+          </span>
+            </td>
+
+            <td class="p-4 text-right font-bold tracking-wide"
+                [ngClass]="tx.type === 1 ? 'text-green-500' : 'text-red-500'">
+              {{ tx.type === 1 ? '+' : '-' }}{{ tx.amount | number }} ₫
+            </td>
+          </tr>
+        }
+        @if (recentTransactions.length === 0) {
+          <tr>
+            <td colspan="5" class="p-8 text-center text-gray-500 italic">
+              Chưa có dữ liệu giao dịch nào được ghi nhận.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
